@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdulqader Qashmar — Software Developer & QA Engineer</title>
+<meta name="claude:search" content="A dark, technical-style personal portfolio website for a software developer and QA engineer. It presents full-stack projects with screenshots, an embedded demo video, selected software-testing findings, experience, education and skills. It has an English and Arabic language toggle and works on phones and desktops. Also known as a developer portfolio or online CV site.">
+<meta name="description" content="Portfolio of Abdulqader Qashmar: IT Multimedia graduate (University of Sharjah) building and testing full-stack applications. UWAY, Shipment Tracker and QA work.">
+<meta name="theme-color" content="#0a0e13">
+<style>
+:root{
+  --bg:#0a0e13; --bg2:#0d1219; --surface:#111821; --surface2:#151d28; --line:#1f2a37; --line2:#2a3747;
+  --text:#e6edf3; --muted:#93a1b3; --dim:#64748b;
+  --accent:#2dd4bf; --accent-d:#14b8a6; --accent-bg:rgba(45,212,191,.10);
+  --amber:#fbbf24; --red:#f87171; --blue:#60a5fa;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,Menlo,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Tahoma,Arial,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:16px;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:44px 44px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(900px 500px at 85% -5%,rgba(45,212,191,.10),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(96,165,250,.06),transparent 60%)}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:84px 0;scroll-margin-top:60px}
+.mono{font-family:var(--mono)}
+
+/* language switching */
+html[data-lang="ar"] .en{display:none !important}
+html[data-lang="en"] .ar{display:none !important}
+html[data-lang="ar"] body{font-family:"Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif;line-height:1.85}
+html[data-lang="ar"] *{letter-spacing:0 !important}
+html[data-lang="ar"] .mono{font-family:var(--sans)}
+html[data-lang="ar"] .code{font-family:var(--mono)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(10,14,19,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.brand i{font-style:normal;font-family:var(--mono);font-size:.82rem;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent-bg);color:var(--accent);border:1px solid rgba(45,212,191,.35)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{font-size:.9rem;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:8px}
+.links a:hover{color:var(--text);background:var(--surface)}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{all:unset;cursor:pointer;font-size:.82rem;padding:4px 12px;border-radius:999px;color:var(--muted);font-weight:600}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#04201c}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--accent);display:inline-flex;gap:8px;align-items:center;margin-bottom:18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.03em}
+h1 span.grad{background:linear-gradient(90deg,var(--accent),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.1rem,2.2vw,1.35rem);color:var(--text);margin:0 0 18px;font-weight:600}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 26px;font-size:1.04rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chip{font-size:.78rem;font-family:var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:var(--surface)}
+html[data-lang="ar"] .chip{font-family:var(--sans)}
+.chip.acc{color:var(--accent);border-color:rgba(45,212,191,.35);background:var(--accent-bg)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:650;font-size:.95rem;padding:11px 20px;border-radius:10px;border:1px solid var(--line2);background:var(--surface);color:var(--text);transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04201c}
+.btn.primary:hover{background:var(--accent-d)}
+.btn svg{width:16px;height:16px;flex:none}
+html[dir="rtl"] .btn svg.arr{transform:scaleX(-1)}
+
+.term{direction:ltr;background:#070a0e;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0f151d;border-bottom:1px solid var(--line)}
+.term-bar b{width:10px;height:10px;border-radius:50%;background:#2b3746}
+.term-bar span{margin-inline-start:8px;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+.term-body{padding:18px 18px 20px;font-family:var(--mono);font-size:.84rem;line-height:1.85;color:#c8d3df;direction:ltr;text-align:left}
+.term-body .p{color:var(--accent)}
+.term-body .c{color:var(--dim)}
+.term-body .k{color:var(--blue)}
+.term-body .a{color:var(--amber)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:-2px;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px 18px}
+.stat b{display:block;font-family:var(--mono);font-size:1.7rem;color:var(--text);line-height:1.15}
+.stat span{color:var(--muted);font-size:.85rem}
+
+/* section headings */
+.sec-head{margin-bottom:34px;max-width:70ch}
+.sec-head .tag{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-bottom:8px;display:block}
+html[data-lang="ar"] .sec-head .tag{font-family:var(--sans);font-size:.85rem}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.sec-head p{color:var(--muted);margin:0}
+
+/* projects */
+.proj{border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg2));border-radius:18px;overflow:hidden;margin-bottom:26px}
+.proj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0}
+.proj.flip .proj-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.proj-grid>*{min-width:0}
+@media(max-width:900px){.proj-grid,.proj.flip .proj-grid{grid-template-columns:minmax(0,1fr)}.proj.flip .proj-vis{order:-1}}
+.proj-info{padding:30px 30px 32px}
+.proj-kicker{font-family:var(--mono);font-size:.76rem;color:var(--accent);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+html[data-lang="ar"] .proj-kicker{font-family:var(--sans)}
+.proj h3{font-size:1.6rem;margin:0 0 10px;letter-spacing:-.02em}
+.proj-info>p{color:var(--muted);margin:0 0 16px}
+.feat{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{position:relative;padding-inline-start:22px;color:#c3cfdc;font-size:.95rem}
+.feat li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent);opacity:.9}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.stack li{font-family:var(--mono);font-size:.74rem;padding:4px 9px;border-radius:6px;background:#0b1118;border:1px solid var(--line2);color:var(--muted);direction:ltr}
+.links-row{display:flex;gap:10px;flex-wrap:wrap}
+.proj-vis{background:radial-gradient(500px 300px at 50% 0%,rgba(45,212,191,.10),transparent 70%),#0a1017;border-inline-start:1px solid var(--line);padding:26px;display:grid;place-items:center;min-height:320px}
+.proj.flip .proj-vis{border-inline-start:0;border-inline-end:1px solid var(--line)}
+@media(max-width:900px){.proj-vis,.proj.flip .proj-vis{border:0;border-top:1px solid var(--line)}}
+.shot{position:relative;width:100%}
+.browser{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.browser .bar{height:26px;background:#10171f;display:flex;align-items:center;gap:6px;padding:0 10px}
+.browser .bar b{width:8px;height:8px;border-radius:50%;background:#2b3746}
+.browser img{width:100%;height:auto;aspect-ratio:1280/574;object-fit:cover}
+.phones{position:absolute;inset-inline-end:-6px;bottom:-34px;display:flex;gap:10px}
+.phone{width:96px;border-radius:16px;border:3px solid #1a232e;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55);background:#000}
+.phone img{width:100%;height:auto;aspect-ratio:360/810}
+.phone:nth-child(2){transform:translateY(-14px)}
+@media(max-width:560px){.phone{width:76px}.matrix table{font-size:.66rem}.matrix td:first-child,.matrix th:first-child{padding-left:8px}.proj-info{padding:24px 20px 26px}.proj-vis{padding:18px}.flow span{font-size:.62rem}}
+.shot-pad{padding-bottom:40px}
+.cap{font-size:.74rem;color:var(--dim);margin-top:14px;text-align:center;font-family:var(--mono)}
+html[data-lang="ar"] .cap{font-family:var(--sans)}
+
+/* permission matrix visual */
+.matrix{width:100%;max-width:100%;border:1px solid var(--line2);border-radius:12px;background:#0b1118;overflow:hidden;direction:ltr}
+.matrix .mh{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.mscroll{overflow-x:auto}
+.matrix table{min-width:440px;width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.74rem}
+.matrix th,.matrix td{padding:9px 4px;text-align:center;border-bottom:1px solid #131c27}
+.matrix th{color:var(--dim);font-weight:500}
+.matrix td:first-child,.matrix th:first-child{text-align:left;padding-left:14px;color:#c3cfdc}
+.matrix tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(45,212,191,.5)}
+.dot.off{background:#1d2836;box-shadow:none}
+.flow{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);direction:ltr}
+.flow span{font-family:var(--mono);font-size:.68rem;padding:3px 8px;border-radius:999px;background:#101a25;border:1px solid var(--line2);color:var(--muted)}
+.flow span.on{color:var(--accent);border-color:rgba(45,212,191,.4)}
+
+/* small project cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card h3{margin:0 0 4px;font-size:1.2rem}
+.card .sub{font-family:var(--mono);font-size:.74rem;color:var(--accent);margin-bottom:10px}
+html[data-lang="ar"] .card .sub{font-family:var(--sans)}
+.card p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.card .feat{margin-bottom:14px}
+.card .stack{margin-top:auto}
+.card .links-row{margin-top:4px}
+.badge{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);margin-inline-start:8px;vertical-align:middle}
+html[data-lang="ar"] .badge{font-family:var(--sans)}
+
+/* demo */
+.video{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.video video{width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.video-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;color:var(--muted);font-size:.9rem}
+.video-meta>span{display:inline-flex;gap:8px;align-items:center}
+.video-meta>span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* QA */
+.qa-top{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-bottom:30px}
+@media(max-width:900px){.qa-top{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px}
+.panel h3{margin:0 0 12px;font-size:1.05rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#c3cfdc;font-size:.95rem}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:.8rem;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent);border:1px solid rgba(45,212,191,.3)}
+.steps b{display:block;color:var(--text)}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.findings{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.findings{grid-template-columns:1fr}}
+.finding{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.finding h4{margin:0;font-size:1rem;line-height:1.35}
+.finding p{margin:0;color:var(--muted);font-size:.9rem}
+.sev{align-self:flex-start;font-family:var(--mono);font-size:.7rem;padding:2px 9px;border-radius:999px;border:1px solid}
+html[data-lang="ar"] .sev{font-family:var(--sans)}
+.sev.high{color:var(--red);border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)}
+.sev.med{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+.finding .mod{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+html[data-lang="ar"] .finding .mod{font-family:var(--sans)}
+.finding .num{font-family:var(--mono);color:var(--text)}
+.note{margin-top:22px;color:var(--muted);font-size:.9rem;border-inline-start:2px solid var(--accent);padding:4px 16px}
+
+/* experience */
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.timeline{position:relative;margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.timeline>li{position:relative;padding-inline-start:26px;border-inline-start:1px solid var(--line2)}
+.timeline>li::before{content:"";position:absolute;inset-inline-start:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.timeline .when{font-family:var(--mono);font-size:.76rem;color:var(--accent)}
+html[data-lang="ar"] .timeline .when{font-family:var(--sans)}
+.timeline h3{margin:2px 0 2px;font-size:1.1rem}
+.timeline .org{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.timeline ul{margin:0;padding-inline-start:18px;color:#c3cfdc;font-size:.92rem;display:grid;gap:5px}
+.skills{display:grid;gap:14px}
+.skill{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px}
+.skill h4{margin:0 0 8px;font-size:.78rem;font-family:var(--mono);color:var(--accent);font-weight:600}
+html[data-lang="ar"] .skill h4{font-family:var(--sans);font-size:.85rem}
+.skill .stack{margin:0}
+
+/* contact */
+.contact{text-align:center}
+.contact .sec-head{margin-inline:auto}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.caret{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>AQ</i><span>Abdulqader Qashmar</span></a>
+    <div class="links">
+      <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
+      <a href="#demo"><span class="en">Demo</span><span class="ar">العرض</span></a>
+      <a href="#qa"><span class="en">QA</span><span class="ar">اختبار الجودة</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرة</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="en">University of Sharjah · IT Multimedia · Class of 2026</span><span class="ar">جامعة الشارقة · تقنية المعلومات والوسائط المتعددة · دفعة 2026</span></div>
+        <h1>Abdulqader <span class="grad">Qashmar</span></h1>
+        <p class="role"><span class="en">Software Developer &amp; QA Engineer</span><span class="ar">مطوّر برمجيات ومهندس اختبار جودة</span></p>
+        <p class="lead">
+          <span class="en">I build full-stack applications and test them like someone who has to ship them. From a real-time university bus system to a role-based freight tracker used by a company, I care about access control, clean data and fixes that actually get retested.</span>
+          <span class="ar">أبني تطبيقات متكاملة وأختبرها كأني المسؤول عن إطلاقها. من نظام حافلات جامعي لحظي إلى نظام تتبع شحنات بصلاحيات تستخدمه شركة فعلياً، يهمني التحكم بالصلاحيات ونظافة البيانات وإعادة اختبار كل إصلاح.</span>
+        </p>
+        <ul class="chips">
+          <li class="chip acc"><span class="en">GPA 3.53 / 4.0</span><span class="ar">المعدل 3.53 من 4.0</span></li>
+          <li class="chip"><span class="en">Sharjah, UAE</span><span class="ar">الشارقة، الإمارات</span></li>
+          <li class="chip"><span class="en">Open to junior roles</span><span class="ar">متاح لوظائف المبتدئين</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="#projects"><span class="en">View projects</span><span class="ar">شاهد المشاريع</span>
+            <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معي</span></a>
+        </div>
+      </div>
+
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><b></b><b></b><b></b><span>~/abdulqader</span></div>
+        <div class="term-body">
+<span class="p">$</span> whoami<br>
+<span class="k">software developer</span> + <span class="k">qa engineer</span><br>
+<span class="p">$</span> cat stack.txt<br>
+Flutter · ASP.NET Core · React<br>
+PostgreSQL · Supabase · SignalR<br>
+Postman · Jira · Playwright <span class="c">(learning)</span><br>
+<span class="p">$</span> ./status<br>
+<span class="a">●</span> graduated   <span class="c">dec 2026</span><br>
+<span class="a">●</span> open to work <span class="c">UAE</span><br>
+<span class="p">$</span> <span class="caret"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat rv"><b>217.5h</b><span><span class="en">professional QA internship</span><span class="ar">ساعة تدريب QA احترافي</span></span></div>
+      <div class="stat rv"><b>20+</b><span><span class="en">written test &amp; retest reports</span><span class="ar">تقرير اختبار وإعادة اختبار</span></span></div>
+      <div class="stat rv"><b>15</b><span><span class="en">versioned DB migrations (UWAY)</span><span class="ar">ترحيل قاعدة بيانات (UWAY)</span></span></div>
+      <div class="stat rv"><b>14</b><span><span class="en">permissions in a live access matrix</span><span class="ar">صلاحية في مصفوفة وصول فعلية</span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">01 / <span class="en">projects</span><span class="ar">المشاريع</span></span>
+      <h2><span class="en">Things I built</span><span class="ar">أشياء بنيتها</span></h2>
+      <p><span class="en">Two flagship systems, then smaller tools. Each one went through real testing, not just a demo.</span><span class="ar">نظامان رئيسيان ثم أدوات أصغر. كل واحد مرّ باختبار حقيقي وليس مجرد عرض.</span></p>
+    </div>
+
+    <!-- UWAY -->
+    <article class="proj rv" id="uway">
+      <div class="proj-grid">
+        <div class="proj-info">
+          <div class="proj-kicker"><span class="en">SENIOR PROJECT · TEAM OF 3</span><span class="ar">مشروع التخرج · فريق من 3</span></div>
+          <h3>UWAY <span class="badge"><span class="en">University transportation</span><span class="ar">نقل جامعي</span></span></h3>
+          <p><span class="en">A real-time bus system for the University of Sharjah: Passenger and Driver mobile apps, an admin dashboard with a live map, and one shared API. It grew out of a Junior Project prototype (PHP, MySQL).</span><span class="ar">نظام حافلات لحظي لجامعة الشارقة: تطبيقا جوال للراكب والسائق، ولوحة تحكم للإدارة بخريطة مباشرة، وواجهة API واحدة مشتركة. تطوّر من نموذج مشروع السنة الثالثة (PHP وMySQL).</span></p>
+          <ul class="feat">
+            <li><span class="en">Live bus location over SignalR, Trip Intent, capacity status and drop-off alerts.</span><span class="ar">موقع الحافلة المباشر عبر SignalR، ونية الرحلة، وحالة السعة، وتنبيهات النزول.</span></li>
+            <li><span class="en">Role-based authorization (Passenger, Driver, Admin), PBKDF2 hashing, signed tokens, password reset and session revoke.</span><span class="ar">صلاحيات حسب الدور (راكب، سائق، مدير)، وتشفير PBKDF2، ورموز موقّعة، وإعادة تعيين كلمة المرور وإلغاء الجلسات.</span></li>
+            <li><span class="en">Reports with photo/video attachments, in-app notifications, Arabic and English interface.</span><span class="ar">بلاغات بمرفقات صور وفيديو، وإشعارات داخل التطبيق، وواجهة بالعربي والإنجليزي.</span></li>
+            <li><span class="en">15 versioned migrations, automated backend tests, tested end to end on a physical Android phone.</span><span class="ar">15 ترحيل قاعدة بيانات، واختبارات آلية للـ backend، واختبار شامل على هاتف أندرويد حقيقي.</span></li>
+          </ul>
+          <ul class="stack"><li>Flutter</li><li>ASP.NET Core 9</li><li>PostgreSQL 17</li><li>Docker</li><li>React</li><li>SignalR</li><li>Leaflet</li></ul>
+          <div class="links-row"><a class="btn" href="#demo"><span class="en">Watch the demo</span><span class="ar">شاهد العرض</span></a></div>
+        </div>
+        <div class="proj-vis">
+          <div class="shot shot-pad">
+            <div class="browser">
+              <div class="bar"><b></b><b></b><b></b></div>
+              <img src="assets/uway-admin.jpg" alt="UWAY admin dashboard showing a live trip on the map with a Bus is nearly full alert" width="1280" height="574" loading="lazy">
+            </div>
+            <div class="phones" aria-hidden="true">
+              <div class="phone"><img src="assets/uway-phone-36.jpg" alt="" width="360" height="810" loading="lazy"></div>
+              <div class="phone"><img src="assets/uway-phone-72.jpg" alt="" width="360" height="810" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Shipment Tracker -->
+    <article class="proj flip rv" id="tracker">
+      <div class="proj-grid">
+        <div class="proj-vis">
+          <div class="shot">
+            <div class="matrix" role="img" aria-label="Illustration of a role and permission matrix">
+              <div class="mh"><span>permissions.matrix</span><span>RLS ✓</span></div>
+              <div class="mscroll"><table>
+                <thead><tr><th>role</th><th>view</th><th>add</th><th>edit</th><th>archive</th><th>delete</th><th>import</th><th>export</th></tr></thead>
+                <tbody>
+                  <tr><td>Owner</td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td></tr>
+                  <tr><td>Manager</td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td></tr>
+                  <tr><td>Operator</td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot"></i></td></tr>
+                  <tr><td>Viewer</td><td><i class="dot"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td><td><i class="dot off"></i></td></tr>
+                </tbody>
+              </table></div>
+              <div class="flow"><span>Forecasted</span><span>Booking</span><span>Sailing</span><span>Arrived</span><span class="on">DO issued</span><span>Completed</span></div>
+            </div>
+            <div class="cap"><span class="en">Illustration of the permission matrix and shipment stages. The live system holds company data, so no screenshots.</span><span class="ar">رسم توضيحي لمصفوفة الصلاحيات ومراحل الشحنة. النظام الفعلي فيه بيانات شركة، لذلك لا توجد لقطات شاشة.</span></div>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-kicker"><span class="en">BUILT FOR TROFINA FOOD (ME) FZC LLC · LIVE</span><span class="ar">مبني لشركة Trofina Food (ME) FZC LLC · يعمل فعلياً</span></div>
+          <h3>Shipment Tracker <span class="badge"><span class="en">Ocean freight</span><span class="ar">شحن بحري</span></span></h3>
+          <p><span class="en">A web system that replaces spreadsheets for managing ocean-freight shipments: bookings, ETA, vessels, goods, status and documents. Deployed live and updated in production without losing data.</span><span class="ar">نظام ويب يحل محل الجداول في إدارة الشحنات البحرية: الحجوزات وموعد الوصول والسفن والبضائع والحالة والمستندات. يعمل فعلياً ويتم تحديثه بدون فقدان بيانات.</span></p>
+          <ul class="feat">
+            <li><span class="en">Configurable permission matrix enforced by row-level security in the database, plus an audit log of every change.</span><span class="ar">مصفوفة صلاحيات قابلة للضبط تفرضها قاعدة البيانات (Row-Level Security)، مع سجل تدقيق لكل تغيير.</span></li>
+            <li><span class="en">Owner-configurable layout: sections, fields (including file and image uploads), table columns and dashboard.</span><span class="ar">تخطيط يضبطه المالك: الأقسام والحقول (مع رفع الملفات والصور) وأعمدة الجداول ولوحة المتابعة.</span></li>
+            <li><span class="en">Pipeline board, reports, Excel import/export, arrival and document alerts, auto-archive.</span><span class="ar">لوحة مراحل، وتقارير، واستيراد وتصدير Excel، وتنبيهات الوصول والمستندات، وأرشفة تلقائية.</span></li>
+            <li><span class="en">Fixed XSS security issues and tested every release before it went live.</span><span class="ar">أصلحت ثغرات XSS الأمنية، واختبرت كل إصدار قبل نشره.</span></li>
+          </ul>
+          <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase Auth</li><li>PostgreSQL + RLS</li><li>Edge Functions</li><li>Storage</li><li>Vercel</li><li>AI-assisted dev</li></ul>
+          <div class="links-row"><a class="btn" href="https://github.com/A-Qashmar/ocean-freight-tracker" target="_blank" rel="noopener"><span class="en">Source on GitHub</span><span class="ar">الكود على GitHub</span></a></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- smaller projects -->
+    <div class="cards">
+      <article class="card rv">
+        <div class="sub"><span class="en">INTERNAL TOOL · BILINGUAL</span><span class="ar">أداة داخلية · ثنائية اللغة</span></div>
+        <h3>Trofina Invoices</h3>
+        <p><span class="en">Creates customs invoices (English) and chamber of commerce invoices (Arabic) from the same data, with a live A4 preview.</span><span class="ar">ينشئ فواتير الجمارك (إنجليزي) وفواتير غرفة التجارة (عربي) من نفس البيانات، مع معاينة A4 مباشرة.</span></p>
+        <ul class="feat">
+          <li><span class="en">Amount in words in English and Arabic, USD/AED switching, print-ready layout.</span><span class="ar">المبلغ بالحروف بالإنجليزي والعربي، وتبديل USD/AED، وتخطيط جاهز للطباعة.</span></li>
+          <li><span class="en">Customers and products library, archive, Excel export, role-based access.</span><span class="ar">مكتبة عملاء ومنتجات، وأرشيف، وتصدير Excel، وصلاحيات حسب الدور.</span></li>
+        </ul>
+        <ul class="stack"><li>JavaScript</li><li>Supabase</li><li>RLS</li><li>CSS print</li></ul>
+      </article>
+
+      <article class="card rv">
+        <div class="sub"><span class="en">PERSONAL · WORKS OFFLINE</span><span class="ar">شخصي · يعمل بدون إنترنت</span></div>
+        <h3>Jadwal <span class="badge">جدول</span></h3>
+        <p><span class="en">A personal time manager: plan your day on a 24-hour timeline, repeat blocks weekly, and run focus sessions.</span><span class="ar">مدير وقت شخصي: خطط يومك على مخطط 24 ساعة، وكرر القوالب أسبوعياً، وابدأ جلسات تركيز.</span></p>
+        <ul class="feat">
+          <li><span class="en">Drag to resize blocks, right-click quick actions, daily tasks inbox.</span><span class="ar">سحب لتغيير مدة القوالب، وقائمة اليمين للخيارات السريعة، وصندوق مهام يومي.</span></li>
+          <li><span class="en">Arabic/English, light/dark, import and export of your data.</span><span class="ar">عربي/إنجليزي، فاتح/داكن، واستيراد وتصدير بياناتك.</span></li>
+        </ul>
+        <ul class="stack"><li>JavaScript</li><li>CSS</li><li>localStorage</li></ul>
+        <div class="links-row"><a class="btn" href="https://github.com/A-Qashmar/Jadwal" target="_blank" rel="noopener"><span class="en">Source on GitHub</span><span class="ar">الكود على GitHub</span></a></div>
+      </article>
+
+      <article class="card rv">
+        <div class="sub"><span class="en">PERSONAL · PRIVACY-FIRST</span><span class="ar">شخصي · الخصوصية أولاً</span></div>
+        <h3>BP Log <span class="badge">ضغطي</span></h3>
+        <p><span class="en">A blood-pressure log with a dial-style reading panel, trend charts, averages and colour-coded zones. Data stays in the browser.</span><span class="ar">سجل لضغط الدم بلوحة قراءة على شكل مؤشر، ورسوم اتجاه، ومتوسطات، ومناطق ملونة. البيانات تبقى في المتصفح.</span></p>
+        <ul class="feat">
+          <li><span class="en">PDF and Excel export, CSV/Excel import.</span><span class="ar">تصدير PDF وExcel، واستيراد CSV/Excel.</span></li>
+          <li><span class="en">Fully bilingual with right-to-left layout and a dark theme.</span><span class="ar">ثنائي اللغة بالكامل مع دعم الاتجاه من اليمين لليسار ووضع داكن.</span></li>
+        </ul>
+        <ul class="stack"><li>JavaScript</li><li>Charts</li><li>jsPDF</li><li>SheetJS</li></ul>
+      </article>
+
+      <article class="card rv">
+        <div class="sub"><span class="en">TECHNICAL ASSESSMENT</span><span class="ar">اختبار تقني</span></div>
+        <h3>Student Management System</h3>
+        <p><span class="en">A role-based PHP and MySQL application with authentication, access control and CRUD operations for managing students.</span><span class="ar">تطبيق PHP وMySQL بصلاحيات حسب الدور، مع تسجيل دخول وتحكم بالوصول وعمليات إضافة وتعديل وحذف الطلاب.</span></p>
+        <ul class="stack"><li>PHP</li><li>MySQL</li><li>MVC structure</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">02 / <span class="en">demo</span><span class="ar">العرض</span></span>
+      <h2><span class="en">UWAY in action</span><span class="ar">UWAY أثناء العمل</span></h2>
+      <p><span class="en">A 2:40 walkthrough: the admin schedules a trip, the passenger joins it, the driver shares live location, and the admin gets alerts in real time.</span><span class="ar">جولة من دقيقتين و40 ثانية: الإدارة تجدول رحلة، والراكب ينضم إليها، والسائق يشارك موقعه المباشر، وتصل التنبيهات للإدارة فوراً.</span></p>
+    </div>
+    <div class="video rv">
+      <video controls preload="metadata" playsinline poster="assets/uway-poster.jpg">
+        <source src="assets/uway-demo.mp4" type="video/mp4">
+        <span class="en">Your browser can't play this video.</span><span class="ar">متصفحك لا يدعم تشغيل هذا الفيديو.</span>
+      </video>
+    </div>
+    <div class="video-meta rv">
+      <span><span class="en">Admin web dashboard</span><span class="ar">لوحة الإدارة</span></span>
+      <span><span class="en">Passenger app</span><span class="ar">تطبيق الراكب</span></span>
+      <span><span class="en">Driver app</span><span class="ar">تطبيق السائق</span></span>
+      <span><span class="en">Tested on a physical Android phone</span><span class="ar">مُختبر على هاتف أندرويد حقيقي</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- QA -->
+<section id="qa">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">03 / <span class="en">quality assurance</span><span class="ar">اختبار الجودة</span></span>
+      <h2><span class="en">How I test</span><span class="ar">كيف أختبر</span></h2>
+      <p><span class="en">During a 2-month QA internship (217.5 hours) I tested SaaS and café POS platforms. Below are real findings, with company and client names removed.</span><span class="ar">خلال تدريب QA لمدة شهرين (217.5 ساعة) اختبرت منصات SaaS وأنظمة نقاط بيع للمقاهي. هذه نماذج حقيقية من النتائج بعد حذف أسماء الشركات والعملاء.</span></p>
+    </div>
+
+    <div class="qa-top">
+      <div class="panel rv">
+        <h3><span class="en">My workflow</span><span class="ar">طريقتي في العمل</span></h3>
+        <ol class="steps">
+          <li><div><b><span class="en">Explore and test</span><span class="ar">أستكشف وأختبر</span></b><span class="en">Manual, exploratory and regression testing across inventory, purchasing, sales, refunds, tax and user management.</span><span class="ar">اختبار يدوي واستكشافي وانحدار على المخزون والمشتريات والمبيعات والاسترجاع والضريبة وإدارة المستخدمين.</span></div></li>
+          <li><div><b><span class="en">Document precisely</span><span class="ar">أوثّق بدقة</span></b><span class="en">Severity, module, steps, expected vs actual, business impact and evidence (screenshots, video, API calls from dev tools).</span><span class="ar">الخطورة والوحدة والخطوات والمتوقع مقابل الفعلي وأثره على العمل والأدلة (صور وفيديو ونداءات API من أدوات المطور).</span></div></li>
+          <li><div><b><span class="en">Retest with the team</span><span class="ar">أعيد الاختبار مع الفريق</span></b><span class="en">Every fix is retested and marked Pass, Not fixed or Working as designed. Findings I got wrong are closed openly.</span><span class="ar">كل إصلاح يُعاد اختباره ويُصنَّف: نجح، لم يُصلَح، أو يعمل حسب التصميم. وأي ملاحظة أخطأت فيها أغلقها بوضوح.</span></div></li>
+          <li><div><b><span class="en">Keep it organised</span><span class="ar">أنظّم العمل</span></b><span class="en">Excel test-case packs, a Jira QA project, and short daily reports for stakeholders.</span><span class="ar">ملفات Excel لحالات الاختبار، ومشروع QA في Jira، وتقارير يومية مختصرة للجهات المعنية.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel rv">
+        <h3><span class="en">Coverage</span><span class="ar">نطاق الاختبار</span></h3>
+        <ul class="stack">
+          <li>Role-based access (4 roles)</li><li>Direct-URL protection</li><li>Offline mode &amp; sync</li><li>Inventory rules</li><li>Costing (FIFO)</li><li>VAT &amp; receipts</li><li>Refunds &amp; split payments</li><li>Recipes &amp; stock deduction</li><li>API inspection</li><li>Postman</li><li>Jira</li><li>Playwright (learning)</li>
+        </ul>
+        <p style="color:var(--muted);font-size:.92rem;margin:14px 0 0"><span class="en">I also verify access control the way an attacker would: by opening restricted pages directly by URL, not only through the menu.</span><span class="ar">وأتحقق من التحكم بالصلاحيات بطريقة المهاجم: بفتح الصفحات المقيّدة مباشرة من الرابط وليس فقط من القائمة.</span></p>
+      </div>
+    </div>
+
+    <div class="findings">
+      <article class="finding rv">
+        <span class="sev high"><span class="en">HIGH</span><span class="ar">عالية</span></span>
+        <h4><span class="en">Offline mode bypassed inventory validation</span><span class="ar">وضع Offline يتجاوز التحقق من المخزون</span></h4>
+        <span class="mod">Offline · Inventory</span>
+        <p><span class="en">Online, selling past available stock needs a manager PIN. Offline, sales went through freely and stock reached <span class="num">−11</span> after sync.</span><span class="ar">أونلاين، البيع فوق المخزون يحتاج PIN من المدير. أوفلاين، تمت المبيعات بحرية وصار المخزون <span class="num">‎−11‎</span> بعد المزامنة.</span></p>
+      </article>
+      <article class="finding rv">
+        <span class="sev high"><span class="en">HIGH</span><span class="ar">عالية</span></span>
+        <h4><span class="en">Zero-rated and exempt VAT ignored at checkout</span><span class="ar">الضريبة الصفرية والمعفاة تتجاهلها شاشة الدفع</span></h4>
+        <span class="mod">Tax · Receipts</span>
+        <p><span class="en">Items set to 0% still showed 5% VAT on screen and on the printed receipt, even for a brand-new product. Retested and confirmed fixed.</span><span class="ar">منتجات مضبوطة على 0% كانت تظهر بضريبة 5% على الشاشة والإيصال، حتى لمنتج جديد. أُعيد الاختبار وتأكد الإصلاح.</span></p>
+      </article>
+      <article class="finding rv">
+        <span class="sev high"><span class="en">HIGH</span><span class="ar">عالية</span></span>
+        <h4><span class="en">Undo duplicated an item in the cart</span><span class="ar">زر Undo يكرر منتجاً في السلة</span></h4>
+        <span class="mod">Cart · Orders</span>
+        <p><span class="en">Delete an item, add it again, press Undo: the old one comes back and the receipt shows it twice. Reproduced on every retest.</span><span class="ar">احذف منتجاً ثم أضفه من جديد ثم اضغط Undo: يرجع القديم ويظهر مرتين في الإيصال. تكرر في كل إعادة اختبار.</span></p>
+      </article>
+      <article class="finding rv">
+        <span class="sev high"><span class="en">HIGH</span><span class="ar">عالية</span></span>
+        <h4><span class="en">Split Bill created the order before payment</span><span class="ar">تقسيم الفاتورة ينشئ الطلب قبل الدفع</span></h4>
+        <span class="mod">Payments · Inventory</span>
+        <p><span class="en">Just opening the split dialog created an order and deducted stock. Closing it and repeating made duplicate orders.</span><span class="ar">مجرد فتح نافذة التقسيم ينشئ طلباً ويخصم من المخزون. وإغلاقها وتكرارها ينشئ طلبات مكررة.</span></p>
+      </article>
+      <article class="finding rv">
+        <span class="sev med"><span class="en">MEDIUM</span><span class="ar">متوسطة</span></span>
+        <h4><span class="en">FIFO cost changed too early</span><span class="ar">تكلفة FIFO تغيّرت مبكراً</span></h4>
+        <span class="mod">Costing · Purchasing</span>
+        <p><span class="en">After a pricier purchase, a recipe cost jumped from <span class="num">2.83</span> to <span class="num">2.96</span> while older, cheaper stock was still available.</span><span class="ar">بعد شراء بسعر أعلى، قفزت تكلفة الوصفة من <span class="num">2.83</span> إلى <span class="num">2.96</span> مع أن المخزون الأقدم والأرخص ما زال متوفراً.</span></p>
+      </article>
+      <article class="finding rv">
+        <span class="sev med"><span class="en">MEDIUM</span><span class="ar">متوسطة</span></span>
+        <h4><span class="en">Offline promo price changed after sync</span><span class="ar">سعر العرض أوفلاين تغيّر بعد المزامنة</span></h4>
+        <span class="mod">Offline · Pricing</span>
+        <p><span class="en">The cashier collected <span class="num">AED 14.00</span>; after sync the server recalculated <span class="num">AED 11.90</span>. I raised the refund and cash-reconciliation questions for the product team.</span><span class="ar">الكاشير حصّل <span class="num">14.00 درهم</span> وبعد المزامنة أعاد السيرفر الحساب إلى <span class="num">11.90 درهم</span>. رفعت أسئلة الاسترجاع وتسوية الصندوق لفريق المنتج.</span></p>
+      </article>
+    </div>
+    <p class="note rv"><span class="en">Not every finding was a bug. One "server error" I reported turned out to be intended behaviour once the business rule was clarified, so I retested it, closed it as Working as designed and moved on. Good QA includes saying so.</span><span class="ar">ليست كل ملاحظة خطأً. أحد "أخطاء السيرفر" التي رفعتها تبيّن أنه السلوك المقصود بعد توضيح قاعدة العمل، فأعدت اختباره وأغلقته كـ"يعمل حسب التصميم". الـ QA الجيد يعترف بذلك.</span></p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">04 / <span class="en">experience &amp; education</span><span class="ar">الخبرة والتعليم</span></span>
+      <h2><span class="en">Where I've worked and studied</span><span class="ar">أين عملت ودرست</span></h2>
+    </div>
+    <div class="two">
+      <ul class="timeline rv">
+        <li>
+          <div class="when"><span class="en">JUN – JUL 2026 · SHARJAH</span><span class="ar">يونيو – يوليو 2026 · الشارقة</span></div>
+          <h3><span class="en">Software Engineer Intern (Software QA)</span><span class="ar">متدرب مهندس برمجيات (اختبار جودة)</span></h3>
+          <div class="org">Missan IT Solutions · 217.5 <span class="en">hours</span><span class="ar">ساعة</span></div>
+          <ul>
+            <li><span class="en">Tested SaaS and POS platforms: manual, exploratory and regression testing.</span><span class="ar">اختبرت منصات SaaS ونقاط البيع: اختبار يدوي واستكشافي وانحدار.</span></li>
+            <li><span class="en">Verified role-based access for four roles, offline mode and end-to-end purchase-to-sale workflows including costing.</span><span class="ar">تحققت من الصلاحيات لأربعة أدوار، ووضع Offline، ودورة الشراء حتى البيع بما فيها التكلفة.</span></li>
+            <li><span class="en">Wrote structured QA reports, set up a Jira QA project and retested fixes with developers.</span><span class="ar">كتبت تقارير QA منظمة، وأنشأت مشروع QA في Jira، وأعدت اختبار الإصلاحات مع المطورين.</span></li>
+            <li><span class="en">Onboarded new interns; self-learned Postman, JavaScript and Playwright.</span><span class="ar">درّبت متدربين جدد، وتعلمت Postman وJavaScript وPlaywright ذاتياً.</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="when"><span class="en">GRADUATED DEC 2026</span><span class="ar">تخرجت ديسمبر 2026</span></div>
+          <h3><span class="en">B.Sc. in Information Technology – Multimedia</span><span class="ar">بكالوريوس تقنية المعلومات – الوسائط المتعددة</span></h3>
+          <div class="org"><span class="en">University of Sharjah · GPA 3.53 / 4.0</span><span class="ar">جامعة الشارقة · المعدل 3.53 من 4.0</span></div>
+          <ul>
+            <li><span class="en">Senior Project: UWAY, a real-time university transportation system.</span><span class="ar">مشروع التخرج: UWAY، نظام نقل جامعي لحظي.</span></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="skills rv" id="skills">
+        <div class="skill"><h4><span class="en">LANGUAGES</span><span class="ar">اللغات البرمجية</span></h4><ul class="stack"><li>JavaScript</li><li>C#</li><li>Dart</li><li>SQL</li><li>PHP</li><li>HTML</li><li>CSS</li><li>Python (basic)</li></ul></div>
+        <div class="skill"><h4><span class="en">FRAMEWORKS</span><span class="ar">الأطر</span></h4><ul class="stack"><li>ASP.NET Core 9</li><li>Entity Framework Core</li><li>Flutter</li><li>React</li><li>Vite</li><li>SignalR</li><li>Leaflet</li></ul></div>
+        <div class="skill"><h4><span class="en">DATA &amp; BACKEND</span><span class="ar">البيانات والـ Backend</span></h4><ul class="stack"><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li><li>Row-Level Security</li><li>Edge Functions</li></ul></div>
+        <div class="skill"><h4><span class="en">QA &amp; TOOLS</span><span class="ar">الجودة والأدوات</span></h4><ul class="stack"><li>Regression</li><li>Exploratory</li><li>RBAC testing</li><li>Bug reporting</li><li>Git</li><li>GitHub</li><li>Docker</li><li>Vercel</li><li>Postman</li><li>Jira</li><li>Playwright</li></ul></div>
+        <div class="skill"><h4><span class="en">SPOKEN</span><span class="ar">اللغات</span></h4><ul class="stack"><li><span class="en">Arabic — native</span><span class="ar">العربية — لغة أم</span></li><li><span class="en">English — very good</span><span class="ar">الإنجليزية — جيد جداً</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">05 / <span class="en">contact</span><span class="ar">تواصل</span></span>
+      <h2><span class="en">Let's build something reliable</span><span class="ar">خلنا نبني شيئاً موثوقاً</span></h2>
+      <p><span class="en">I'm looking for junior roles in software development and software QA in the UAE.</span><span class="ar">أبحث عن وظائف مبتدئة في تطوير البرمجيات واختبار الجودة في الإمارات.</span></p>
+    </div>
+    <div class="cta rv">
+      <a class="btn primary" href="mailto:abdulqashmar@gmail.com">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>
+        abdulqashmar@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdulqader-qashmar/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4.5 7.5h2.6V16H4.5V7.5Zm1.3-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm3 4h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.7 0 3.2 1.8 3.2 4V16h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V16H8.8V7.5Z"/></svg>
+        LinkedIn</a>
+      <a class="btn" href="https://github.com/A-Qashmar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8a8.2 8.2 0 0 0-2.6 16c.4.1.6-.2.6-.4v-1.5c-2.3.5-2.8-1-2.8-1-.4-1-.9-1.2-.9-1.2-.8-.5.1-.5.1-.5.8.1 1.3.9 1.3.9.7 1.3 2 .9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.7-.9-3.7-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8.200 8.200 0 0 0 10 1.800Z"/></svg>
+        GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Abdulqader Qashmar</span>
+    <span><span class="en">Sharjah, United Arab Emirates</span><span class="ar">الشارقة، الإمارات العربية المتحدة</span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY='aq-portfolio-lang';
+  document.documentElement.classList.add('js');
+  function setLang(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l);
+    root.setAttribute('dir',l==='ar'?'rtl':'ltr');
+    document.title = l==='ar' ? 'عبدالقادر قشمار — مطوّر برمجيات ومهندس اختبار جودة' : 'Abdulqader Qashmar — Software Developer & QA Engineer';
+    var bs=document.querySelectorAll('.lang button');
+    for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-set')===l ? 'true':'false');
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved==='ar'||saved==='en') setLang(saved);
+  var bs=document.querySelectorAll('.lang button');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){setLang(this.getAttribute('data-set'))});
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else { els.forEach(function(el){el.classList.add('in')}); }
+})();
+</script>
+</body>
+</html>
